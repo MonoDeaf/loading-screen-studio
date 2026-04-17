@@ -1,0 +1,209 @@
+/* Navigation Component */
+.nav-component {
+  position: absolute;
+  min-width: 600px;
+  background: #111111;
+  border-radius: 8px;
+  padding: 16px 24px;
+  z-index: 2;
+}
+
+.nav-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 32px;
+}
+
+.nav-logo {
+  font-weight: 500;
+  font-size: 24px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 24px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: #f1f1f1;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: #9d8cff;
+}
+
+.nav-menu {
+  display: none;
+  color: #f1f1f1;
+  padding: 8px;
+}
+
+.nav-menu svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Card Component */
+.card-component {
+  position: absolute;
+  width: 300px;
+  background: #111111;
+  border-radius: 8px;
+  overflow: hidden;
+  z-index: 2;
+}
+
+.card-image {
+  height: 160px;
+  background: #1e1e1e;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h16v16H4z' fill='none' stroke='%23333' stroke-width='2'/%3E%3Ccircle cx='8.5' cy='8.5' r='2' fill='%23333'/%3E%3Cpath d='M4 20l6-6 4 4 2-2 4 4' stroke='%23333' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 48px;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.card-body h3 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.card-body p {
+  color: #888;
+  margin-bottom: 16px;
+  line-height: 1.5;
+  font-size: 12px;
+}
+
+.card-button {
+  background: #f1f1f1;
+  color: #111111;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background 0.2s ease;
+}
+
+.card-button:hover {
+  background: #8a7ae6;
+}
+
+/* Button Component */
+.button-component {
+  position: absolute;
+  z-index: 2;
+}
+
+.button-content {
+  background: #f1f1f1;
+  color: #111111;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+}
+
+.button-content:hover {
+  background: #8a7ae6;
+  transform: translateY(-1px);
+}
+
+.button-content svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* Description Dot Component */
+.hover-card {
+  font-family: Arial;
+  background-color: #090909;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border: 1px solid #1E1E1E;
+  border-radius: 10px;
+  position: relative;
+  color: rgba(0, 0, 0, 0);
+  transition: all 0.2s ease-in-out;
+}
+
+.hover-card:hover {
+  width: max-content;
+  min-width: 2rem;
+  height: max-content;
+  min-height: 2rem;
+  padding: 20px;
+  background-color: #24242480;
+  backdrop-filter: blur(10px);
+  color: #FFFFFF;
+}
+
+.hover-card .icon {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  color: #FFFFFF;
+  display: inline-block;
+}
+
+.hover-card:hover .icon {
+  display: none;
+}
+
+.hover-card .text {
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: auto;
+  opacity: 0;
+}
+
+.hover-card:hover .text {
+  opacity: 1;
+}
+
+.hover-card .svg-icon {
+  width: 24px;
+  height: auto;
+  color: #FFFFFF;
+}
+
+/* Selection and Dragging States */
+.component-container.selected {
+  outline: 1px solid #ff4a00;
+  outline-offset: 2px;
+  z-index: 3;
+}
+
+.component-container.dragging {
+  opacity: 0.8;
+  cursor: grabbing;
+}
+
+/* Make content editable areas more visible on hover */
+[contenteditable]:hover {
+  outline: 1px dashed #ff4a00;
+  outline-offset: 2px;
+}
+
+[contenteditable]:focus {
+  outline: 2px solid #ff4a00;
+  outline-offset: 2px;
+}

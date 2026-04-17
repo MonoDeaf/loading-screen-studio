@@ -1,0 +1,76 @@
+function generateCssSnippet(components, settings) {
+  const { backgroundColor, backdropFilter, filterIntensity, transitionDuration } = settings;
+
+  let css = `.loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  background-color: ${backgroundColor || 'rgba(0, 0, 0, 0.7)'};
+  ${backdropFilter !== 'none' ? `backdrop-filter: ${backdropFilter}(${filterIntensity}px);` : ''}
+}
+
+.loading-screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+.loading-screen-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transition: inherit;
+  transform: translateY(0);
+}
+`;
+
+  components.forEach(component => {
+    switch (component.type) {
+      case 'percentage-text':
+        const percentPosition = component.properties['text-position'] || 'center';
+        let percentPositionCss = '';
+        const showPercent = component.properties['show-percent'] !== false;
+
+        switch (percentPosition) {
+          case 'top':
+            percentPositionCss = 'margin-top: -50px;';
+            break;
+          case 'bottom':
+            percentPositionCss = 'margin-top: 50px;';
+            break;
+          case 'left':
+            percentPositionCss = 'margin-left: -50px;';
+            break;
+          case 'right':
+            percentPositionCss = 'margin-left: 50px;';
+            break;
+          default:
+            percentPositionCss = '';
+        }
+
+        css += `
+.percentage-text {
+  color: ${component.properties['text-color'] || '#ffffff'};
+  font-size: ${component.properties['font-size'] || '32'}px;
+  font-family: ${component.properties['font-family'] || 'Arial, sans-serif'};
+  font-weight: 700;
+  ${percentPositionCss}
+}`;
+        break;
+      // Add other cases as needed
+    }
+  });
+
+  return css;
+}

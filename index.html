@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loading Screen Creator</title>
+  <link rel="stylesheet" href="styles/main.css">
+  <link rel="stylesheet" href="styles/toolbar.css">
+  <link rel="stylesheet" href="styles/layers.css">
+  <link rel="stylesheet" href="styles/canvas.css">
+  <link rel="stylesheet" href="styles/properties.css">
+  <link rel="stylesheet" href="styles/modal.css">
+  <link rel="stylesheet" href="styles/export.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@400;500;700&family=Inter:wght@400;500;700&family=Manrope:wght@400;500;700&family=Montserrat:wght@400;500;700&family=Nunito:wght@400;500;700&family=Open+Sans:wght@400;500;700&family=Poppins:wght@400;500;700&family=Raleway:wght@400;500;700&family=Roboto:wght@400;500;700&family=Source+Sans+Pro:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gl-matrix/2.8.1/gl-matrix-min.js" integrity="sha512-zhHQR0/H5SEBL3Wn6yYSaTTZej12z0hVZKOv3TwCUXT1z5qeqGcXJLLrbERYRScEDDpYIJhPC1fk31gqR783iQ==" crossorigin="anonymous" defer></script>
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <script type="module" src="js/app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <!-- Main workspace -->
+    <main class="workspace">
+      <!-- Left sidebar -->
+      <aside class="sidebar-left">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="header-main">
+              <span class="header-title">Components</span>
+              <span class="header-subtitle">Select a type</span>
+            </div>
+            <button id="remove-component-btn" class="remove-component-btn" title="Remove current component">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </button>
+          </div>
+          <div class="panel-content">
+            <div class="elements-accordion-container">
+              <!-- Spinners Accordion -->
+              <div class="element-accordion">
+                <div class="element-accordion-header">
+                  <div class="element-accordion-title">
+                    <iconify-icon icon="line-md:loading-loop"></iconify-icon>
+                    <span>Spinners</span>
+                  </div>
+                  <iconify-icon class="element-accordion-arrow" icon="material-symbols:keyboard-arrow-down-rounded"></iconify-icon>
+                </div>
+                <div class="element-accordion-content">
+                  <div class="element-grid">
+                    <button class="element-btn" data-type="circle-spinner">
+                      <iconify-icon icon="line-md:loading-twotone-loop"></iconify-icon>
+                      <span>Circle Spinner</span>
+                    </button>
+                    <button class="element-btn" data-type="dots-spinner">
+                      <iconify-icon icon="line-md:loading-alt-loop"></iconify-icon>
+                      <span>Dots Spinner</span>
+                    </button>
+                    <button class="element-btn" data-type="blocks-spinner">
+                      <iconify-icon icon="material-symbols:grid-view-outline-rounded"></iconify-icon>
+                      <span>Blocks Spinner</span>
+                    </button>
+                    <button class="element-btn" data-type="activity-indicator">
+                      <iconify-icon icon="eos-icons:loading"></iconify-icon>
+                      <span>Activity Indicator</span>
+                    </button>
+                    <button class="element-btn" data-type="pulse-rings">
+                      <iconify-icon icon="material-symbols:slow-motion-video-outline"></iconify-icon>
+                      <span>Pulse Rings</span>
+                    </button>
+                    <button class="element-btn" data-type="wave-bars">
+                      <iconify-icon icon="material-symbols:bar-chart-rounded"></iconify-icon>
+                      <span>Wave Bars</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Images Accordion (NEW) -->
+              <div class="element-accordion">
+                <div class="element-accordion-header">
+                  <div class="element-accordion-title">
+                    <iconify-icon icon="material-symbols:image-outline"></iconify-icon>
+                    <span>Images</span>
+                  </div>
+                  <iconify-icon class="element-accordion-arrow" icon="material-symbols:keyboard-arrow-down-rounded"></iconify-icon>
+                </div>
+                <div class="element-accordion-content">
+                  <div class="element-grid">
+                    <button class="element-btn" data-type="custom-image">
+                      <iconify-icon icon="material-symbols:image-outline"></iconify-icon>
+                      <span>Image</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progress Bars Accordion -->
+              <div class="element-accordion">
+                <div class="element-accordion-header">
+                  <div class="element-accordion-title">
+                    <iconify-icon icon="material-symbols:progress-activity"></iconify-icon>
+                    <span>Progress Bars</span>
+                  </div>
+                  <iconify-icon class="element-accordion-arrow" icon="material-symbols:keyboard-arrow-down-rounded"></iconify-icon>
+                </div>
+                <div class="element-accordion-content">
+                  <div class="element-grid">
+                    <button class="element-btn" data-type="linear-progress">
+                      <iconify-icon icon="material-symbols:horizontal-rule"></iconify-icon>
+                      <span>Linear Progress</span>
+                    </button>
+                    <button class="element-btn" data-type="circular-progress">
+                      <iconify-icon icon="material-symbols:progress-activity"></iconify-icon>
+                      <span>Circular Progress</span>
+                    </button>
+                    <button class="element-btn" data-type="rainbow-progress">
+                      <iconify-icon icon="material-symbols:gradient"></iconify-icon>
+                      <span>Rainbow Progress</span>
+                    </button>
+                    <button class="element-btn" data-type="fullscreen-progress">
+                      <iconify-icon icon="material-symbols:fullscreen"></iconify-icon>
+                      <span>Fullscreen Progress</span>
+                    </button>
+                    <button class="element-btn" data-type="liquid-wave">
+                      <iconify-icon icon="material-symbols:waves"></iconify-icon>
+                      <span>Liquid Wave</span>
+                    </button>
+                    <button class="element-btn" data-type="tile-mosaic">
+                      <iconify-icon icon="material-symbols:grid-on"></iconify-icon>
+                      <span>Tile Mosaic</span>
+                    </button>
+                    <button class="element-btn" data-type="scanning-laser">
+                      <iconify-icon icon="material-symbols:qr-code-scanner"></iconify-icon>
+                      <span>Scanning Laser</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Overlay Accordion -->
+              <div class="element-accordion">
+                <div class="element-accordion-header">
+                  <div class="element-accordion-title">
+                    <iconify-icon icon="material-symbols:pill-outline"></iconify-icon>
+                    <span>Overlay</span>
+                  </div>
+                  <iconify-icon class="element-accordion-arrow" icon="material-symbols:keyboard-arrow-down-rounded"></iconify-icon>
+                </div>
+                <div class="element-accordion-content">
+                  <div class="element-grid">
+                    <button class="element-btn" data-type="pill-reveal">
+                      <iconify-icon icon="material-symbols:pill-outline"></iconify-icon>
+                      <span>Inline Pill Reveal</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Texts Accordion -->
+              <div class="element-accordion">
+                <div class="element-accordion-header">
+                  <div class="element-accordion-title">
+                    <iconify-icon icon="material-symbols:text-fields"></iconify-icon>
+                    <span>Texts</span>
+                  </div>
+                  <iconify-icon class="element-accordion-arrow" icon="material-symbols:keyboard-arrow-down-rounded"></iconify-icon>
+                </div>
+                <div class="element-accordion-content">
+                  <div class="element-grid">
+                    <button class="element-btn" data-type="loading-text">
+                      <iconify-icon icon="material-symbols:text-fields"></iconify-icon>
+                      <span>Loading Text</span>
+                    </button>
+                    <button class="element-btn" data-type="percentage-text">
+                      <iconify-icon icon="material-symbols:percent"></iconify-icon>
+                      <span>Percentage</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Canvas area with monitor preview -->
+      <div class="canvas-area">
+        <div class="monitor-container">
+          <div class="monitor-frame">
+            <div class="monitor-screen">
+              <iframe id="website-preview" src="https://example.com" title="Website Preview"></iframe>
+              <div class="loading-screen-container"></div>
+            </div>
+          </div>
+          <div class="monitor-stand"></div>
+        </div>
+      </div>
+
+      <!-- Right sidebar -->
+      <aside class="sidebar-right">
+        <div class="panel">
+          <div class="panel-header">
+            <span>Properties</span>
+          </div>
+          <div class="properties-panel">
+            <div class="panel-content">
+              <div class="property">
+                <div class="property-header">
+                  <label>Loading Screen Properties</label>
+                </div>
+              </div>
+              
+              <div class="property">
+                <label class="keep-label">Background Color</label>
+                <input type="color" data-prop="bg-color" value="#000000">
+              </div>
+
+              <div class="property">
+                <label>Background Opacity</label>
+                <input type="range" data-prop="bg-opacity" min="0" max="1" step="0.1" value="0.7">
+              </div>
+              
+              <div class="property">
+                <label class="keep-label">Backdrop Filter</label>
+                <select data-prop="backdrop-filter" style="width: 100%;">
+                  <option value="none">None</option>
+                  <option value="blur">Blur</option>
+                  <option value="grayscale">Grayscale</option>
+                  <option value="mix-blend-difference">Mix Blend Difference</option>
+                </select>
+              </div>
+              
+              <div class="property">
+                <label>Filter Intensity</label>
+                <input type="range" data-prop="filter-intensity" min="0" max="20" value="5">
+              </div>
+              
+              <div class="component-specific-options">
+                <!-- This area will be populated based on the selected loading screen component -->
+              </div>
+
+              <div class="property">
+                <label>Show Logo</label>
+                <div class="checkbox-wrapper">
+                  <input type="checkbox" id="show-logo" data-prop="show-logo">
+                  <label for="show-logo">Show website logo</label>
+                </div>
+              </div>
+              
+              <div class="property logo-upload" style="display: none;">
+                <label>Logo Source</label>
+                <div class="image-upload">
+                  <input type="file" id="logo-file-input" accept="image/*" style="display: none">
+                  <button class="image-upload-btn">Upload Logo File</button>
+                  <div style="margin: 8px 0; color: #444; text-align: center; font-size: 11px;">— OR —</div>
+                  <input type="text" id="logo-url-input" placeholder="Paste external image URL..." style="width: 100%; background: #1e1e1e; border: 1px solid #333; color: #f1f1f1; padding: 6px 10px; border-radius: 4px; font-size: 12px;">
+                  <div class="image-preview" style="margin-top: 12px;">
+                    <div class="empty-state">No logo selected</div>
+                  </div>
+                </div>
+                
+                <div class="property logo-size-property" style="margin-top: 16px;">
+                  <label>Logo Size</label>
+                  <input type="range" id="logo-size-input" data-prop="logo-size" min="20" max="600" value="200">
+                </div>
+              </div>
+
+              <div class="property">
+                <label>Transition Duration (ms)</label>
+                <input type="number" data-prop="transition-duration" value="500">
+              </div>
+              
+              <div class="property-divider"></div>
+
+              <div class="property">
+                <label>End Transition</label>
+                <select data-prop="end-transition">
+                  <option value="fade-out">Fade Out</option>
+                  <option value="slide-up">Slide Up</option>
+                  <option value="slide-down">Slide Down</option>
+                  <option value="slide-left">Slide Left</option>
+                  <option value="slide-right">Slide Right</option>
+                  <option value="blinds-up">Blinds Up</option>
+                  <option value="blinds-down">Blinds Down</option>
+                  <option value="blinds-left">Blinds Left</option>
+                  <option value="blinds-right">Blinds Right</option>
+                  <option value="pixelate">Pixelate</option>
+                  <option value="shrink">Shrink</option>
+                  <option value="doors-h">Doors (Horizontal)</option>
+                  <option value="doors-v">Doors (Vertical)</option>
+                </select>
+              </div>
+              
+              <div class="property blinds-control" style="display: none;">
+                <label>Blinds Count</label>
+                <input type="range" data-prop="blinds-count" min="2" max="40" value="12">
+              </div>
+
+              <div class="pixelate-control" style="display: none;">
+                <div class="property">
+                  <label>Pixel Size</label>
+                  <input type="range" data-prop="pixel-size" min="10" max="300" value="40">
+                </div>
+                <div class="property">
+                  <label class="keep-label">Pixel Behavior</label>
+                  <select data-prop="pixelate-method">
+                    <option value="fade">Fade Out</option>
+                    <option value="snap">Instant Snap</option>
+                  </select>
+                </div>
+              </div>
+              
+              <div class="property">
+                <button class="preview-transition-btn">Preview End Transition</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Export modal for code generation -->
+    <div class="export-modal-backdrop">
+      <div class="export-modal">
+        <!-- Top Row: Preview -->
+        <div class="export-top-row">
+          <div class="export-live-preview-container">
+            <div id="export-live-preview-frame-wrapper">
+              <iframe id="export-live-preview-iframe"></iframe>
+            </div>
+            <div class="preview-badge">Live Preview</div>
+            <button class="replay-preview-btn" title="Replay Animation">
+              <iconify-icon icon="material-symbols:replay"></iconify-icon>
+              Replay
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom Row: Settings & Code -->
+        <div class="export-bottom-row">
+          <div class="export-controls">
+            <h2 class="export-header">Settings</h2>
+            
+            <div class="export-control">
+            <label>Installation Options</label>
+            <div class="export-options" style="display: none;">
+              <div class="export-option active" data-type="embed">
+                <div class="export-option-header">
+                  <svg viewBox="0 0 24 24">
+                    <path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2" fill="none"/>
+                    <path d="M8 12h8M12 8v8" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  <span class="export-option-title">Code Snippet</span>
+                </div>
+                <p class="export-option-desc">Add this code to your website to show the loading screen</p>
+              </div>
+            </div>
+            <div class="export-notes">
+              <h3>Things to keep in mind:</h3>
+              <ul>
+                <li>The embed code style must be set to 'Inline'.</li>
+                <li>Be sure that 'Defer script tags' is unchecked in the embed element.</li>
+                <li>Native Carrd loading animations on the 'Page' animation tab may interfere with the custom loading screen.</li>
+                <li>Be sure that 'Hide header' or 'Hide footer' options are unchecked on a section if the embed is placed in a header or footer.</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div class="export-control">
+            <label>Loading Screen Trigger</label>
+            <select name="loading-trigger">
+              <option value="pageload">Page Load</option>
+              <option value="ajax">AJAX Requests</option>
+              <option value="manual">Manual Trigger</option>
+            </select>
+          </div>
+          
+          <div class="export-control">
+            <label>Hiding Configuration</label>
+            <div class="hiding-config-options">
+              <div class="radio-wrapper">
+                <input type="radio" id="hiding-auto" name="hiding-method" value="auto" checked>
+                <label for="hiding-auto">Auto-hide when page is fully loaded</label>
+              </div>
+              <div class="radio-wrapper">
+                <input type="radio" id="hiding-timed" name="hiding-method" value="timed">
+                <label for="hiding-timed">Hide after fixed duration</label>
+              </div>
+            </div>
+            <div class="range-wrapper min-display-time-wrapper">
+              <label>Min Display Time (ms)</label>
+              <input type="number" name="min-display-time" value="1500">
+            </div>
+            <div class="range-wrapper fixed-display-time-wrapper" style="display: none;">
+              <label>Display Duration (ms)</label>
+              <input type="number" name="fixed-display-time" value="3000">
+            </div>
+          </div>
+
+          <div class="export-control">
+            <label>Section Change Transition</label>
+            <div class="checkbox-wrapper">
+              <input type="checkbox" id="section-transition-enabled" name="section-transition-enabled">
+              <label for="section-transition-enabled">Play transition on section change (#hash)</label>
+            </div>
+            <p class="export-option-desc" style="margin-top: 8px; font-size: 12px; color: #666;">Adds a "curtain" effect when navigating between sections on your page.</p>
+            
+            <div class="checkbox-wrapper" style="margin-top: 12px;">
+              <input type="checkbox" id="skip-initial-load" name="skip-initial-load">
+              <label for="skip-initial-load">Hide on initial page load</label>
+            </div>
+            <p class="export-option-desc" style="margin-top: 8px; font-size: 12px; color: #666;">Use this if you only want the transition to play between sections, effectively disabling the loading screen on start.</p>
+          </div>
+
+            <div class="export-control">
+              <label>Optimization</label>
+              <div class="checkbox-wrapper">
+                <input type="checkbox" id="minify-code-enabled" name="minify-code-enabled">
+                <label for="minify-code-enabled">Minify Code (Reduce character count)</label>
+              </div>
+              <p class="export-option-desc" style="margin-top: 8px; font-size: 12px; color: #666;">Compresses the code to fit within platform character limits.</p>
+            </div>
+          </div>
+          
+          <div class="export-preview">
+            <h2 class="export-header">Export Code</h2>
+            <div class="code-tabs">
+              <button class="code-tab active" data-lang="complete">Complete Code</button>
+            </div>
+            
+            <div class="code-preview">
+              <div class="code-scroll">
+                <pre><code>Select export options to see preview</code></pre>
+              </div>
+            </div>
+            
+            <div class="export-actions">
+              <button class="cancel-btn">Cancel</button>
+              <button class="export-btn-primary">Copy Code</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Floating Bottom Toolbar Pill -->
+  <div class="toolbar-pill-container">
+    <div class="toolbar">
+      <div class="toolbar-left">
+        <div class="website-url-container">
+          <input type="url" id="website-url" placeholder="URL..." value="https://example.com">
+          <button id="load-website-btn">Load</button>
+        </div>
+      </div>
+      <div class="toolbar-divider"></div>
+      <div class="toolbar-right">
+        <div class="presets-dropdown">
+          <button id="presets-menu-btn" class="presets-menu-btn">
+            <iconify-icon icon="material-symbols:settings-backup-restore"></iconify-icon>
+            <span>Presets</span>
+            <iconify-icon class="dropdown-arrow" icon="material-symbols:keyboard-arrow-down-rounded"></iconify-icon>
+          </button>
+          <div id="presets-dropdown-content" class="presets-dropdown-content">
+            <div class="presets-manager">
+              <div class="preset-save-control">
+                <input type="text" id="preset-name-input" placeholder="Name...">
+                <button id="save-preset-btn" title="Save">
+                  <svg width="14" height="14" viewBox="0 0 24 24">
+                    <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z" stroke="currentColor" stroke-width="3" fill="none"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="presets-list" class="presets-list">
+                <!-- Presets dynamically loaded here -->
+              </div>
+            </div>
+          </div>
+        </div>
+        <button id="toggle-3d-btn" class="toggle-3d-btn" title="Toggle 3D View">
+          <iconify-icon icon="material-symbols:3d-rotation"></iconify-icon>
+          <span>3D View</span>
+        </button>
+        <button class="export-btn">Export Code</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="version-number">v2.0.0</div>
+  
+  <!-- Mobile warning overlay -->
+  <div class="mobile-warning">
+    <h2>Screen Size Too Small</h2>
+    <p>This application requires a larger screen to provide the best experience. Please use a tablet or desktop device with a screen width of at least 800px.</p>
+    <p>You can rotate your device to landscape mode or use a device with a larger screen.</p>
+  </div>
+</body>
+</html>
